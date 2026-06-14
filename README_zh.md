@@ -37,20 +37,20 @@ python scripts/proxy_pull.py \
   --host 192.168.1.100 \
   --user root \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/goauthentik/server:2026.5.3
 
 # 保留代理配置（适合批量拉取多个镜像）
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image2:tag \
   --no-cleanup
 
 # 仅清理残留代理（不拉取）
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --cleanup-only
 ```
@@ -64,13 +64,13 @@ python scripts/proxy_pull.py \
   --host 192.168.123.54 \
   --user root \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/goauthentik/server:2026.5.3
 ```
 
 **输出：**
 ```
-[诊断] 代理 192.168.123.222:7890 可达
+[诊断] 代理 192.168.1.222:7890 可达
 [诊断] 端口 7890 开放
 [诊断] HTTP 代理正常
 [诊断] HTTPS CONNECT 正常
@@ -90,7 +90,7 @@ python scripts/proxy_pull.py \
 ```bash
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --cleanup-only
 ```

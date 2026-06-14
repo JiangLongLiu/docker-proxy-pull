@@ -14,7 +14,7 @@ description: 通过 HTTP 代理在远程 Linux 主机上拉取外网 Docker 镜�
 ## 前置条件
 
 - 远程主机已安装 Docker + docker compose
-- 已知代理地址和端口（如 `192.168.123.222:7890`）
+- 已知代理地址和端口（如 `192.168.1.222:7890`）
 - 需要 paramiko + scp（Python）用于无人值守操作
 
 ## 第一步：分层代理诊断
@@ -236,20 +236,20 @@ python scripts/proxy_pull.py \
   --host 192.168.1.100 \
   --user root \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/ulsklyc/yuvomi:latest
 
 # 保留代理配置（不自动清理，适合批量拉取多个镜像）
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --no-cleanup
 
 # 仅清理残留代理（不拉取）
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --cleanup-only
 ```

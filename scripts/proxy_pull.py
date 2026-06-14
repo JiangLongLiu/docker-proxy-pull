@@ -10,18 +10,18 @@ proxy_pull.py - 远程 Docker 代理诊断 + 临时拉取 + 自动清理
 
 用法:
     python proxy_pull.py --password-file password.csv \
-        --proxy 192.168.123.222:7890 \
+        --proxy 192.168.1.222:7890 \
         --image ghcr.io/org/image:tag
 
     # 拉取后保留代理配置（不自动清理）
     python proxy_pull.py --password-file password.csv \
-        --proxy 192.168.123.222:7890 \
+        --proxy 192.168.1.222:7890 \
         --image ghcr.io/org/image:tag \
         --no-cleanup
 
     # 仅清理代理（不拉取）
     python proxy_pull.py --password-file password.csv \
-        --proxy 192.168.123.222:7890 \
+        --proxy 192.168.1.222:7890 \
         --image ghcr.io/org/image:tag \
         --cleanup-only
 """

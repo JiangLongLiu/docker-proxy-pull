@@ -37,20 +37,20 @@ python scripts/proxy_pull.py \
   --host 192.168.1.100 \
   --user root \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/goauthentik/server:2026.5.3
 
 # Keep proxy config (for batch pulling multiple images)
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image2:tag \
   --no-cleanup
 
 # Cleanup only (remove residual proxy configs without pulling)
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --cleanup-only
 ```
@@ -64,13 +64,13 @@ python scripts/proxy_pull.py \
   --host 192.168.123.54 \
   --user root \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/goauthentik/server:2026.5.3
 ```
 
 **Output:**
 ```
-[Diagnosis] Proxy 192.168.123.222:7890 reachable
+[Diagnosis] Proxy 192.168.1.222:7890 reachable
 [Diagnosis] Port 7890 open
 [Diagnosis] HTTP proxy OK
 [Diagnosis] HTTPS CONNECT OK
@@ -90,7 +90,7 @@ python scripts/proxy_pull.py \
 ```bash
 python scripts/proxy_pull.py \
   --password-file password.csv \
-  --proxy 192.168.123.222:7890 \
+  --proxy 192.168.1.222:7890 \
   --image ghcr.io/org/image:tag \
   --cleanup-only
 ```
